@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水無月春乃｜生成AIエンジニアVTuber</title>
+<meta name="description" content="現役の生成AIエンジニアVTuber、水無月春乃の公式ページ。最新モデル・論文・実装トレンドを現場目線で噛み砕いて解説します。">
+<link rel="icon" href="icon.jpg">
+<style>
+  :root {
+    --bg0: #060918;
+    --bg1: #0c122d;
+    --bg2: #171a42;
+    --text: #f5f7ff;
+    --muted: #b8c0e6;
+    --lavender: #c8a2ff;
+    --violet: #8b5cf6;
+    --cyan: #5ce1f6;
+    --gold: #ffd55a;
+    --pink: #ff9ed2;
+    --glass: rgba(16, 22, 54, .56);
+    --glass-hi: rgba(28, 36, 82, .72);
+    --border: rgba(200, 162, 255, .24);
+    --mx: 0;
+    --my: 0;
+    --sy: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg0);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "palt" 1;
+    background:
+      radial-gradient(1100px 680px at 50% -12%, #1c2254 0%, transparent 66%),
+      radial-gradient(800px 620px at 92% 18%, rgba(92, 225, 246, .16) 0%, transparent 62%),
+      radial-gradient(780px 620px at 8% 72%, rgba(168, 85, 247, .18) 0%, transparent 64%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 58%, #090d22 100%);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top scroll shimmer bar */
+  .scroll-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 40;
+    background: linear-gradient(90deg, var(--cyan), var(--lavender), var(--gold), var(--pink), var(--cyan));
+    background-size: 240% 100%;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    box-shadow: 0 0 12px rgba(92, 225, 246, .8);
+    animation: gradFlow 4s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Flowing Aurora Backdrop (GPU transform-only radial orbs) */
+  .aurora {
+    position: fixed;
+    inset: -12%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -10px + var(--sy) * -0.06px), 0);
+    transition: transform .25s ease-out;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform, opacity;
+  }
+  .orb-1 {
+    width: 66vmax; height: 66vmax;
+    top: -18%; left: -12%;
+    background: radial-gradient(circle, rgba(168, 85, 247, .32) 0%, rgba(139, 92, 246, .1) 42%, transparent 70%);
+    animation: orbDrift1 15s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 60vmax; height: 60vmax;
+    top: -6%; right: -16%;
+    background: radial-gradient(circle, rgba(92, 225, 246, .28) 0%, rgba(56, 189, 248, .09) 44%, transparent 70%);
+    animation: orbDrift2 18s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 54vmax; height: 54vmax;
+    bottom: -16%; left: 16%;
+    background: radial-gradient(circle, rgba(255, 213, 90, .18) 0%, rgba(255, 158, 210, .12) 40%, transparent 70%);
+    animation: orbDrift3 21s ease-in-out infinite alternate;
+  }
+  .orb-4 {
+    width: 44vmax; height: 44vmax;
+    top: 38%; left: 52%;
+    background: radial-gradient(circle, rgba(255, 158, 210, .2) 0%, rgba(200, 162, 255, .08) 45%, transparent 72%);
+    animation: orbDrift4 13s ease-in-out infinite alternate;
+  }
+
+  /* Interactive full-screen cosmos canvas */
+  #cosmos {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Playful floating clickable celestial charms in margins */
+  .charms {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .charm {
+    position: absolute;
+    pointer-events: auto;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--lavender);
+    opacity: .72;
+    filter: drop-shadow(0 0 10px currentColor);
+    transition: opacity .2s ease;
+    touch-action: manipulation;
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .charm:hover { opacity: 1; }
+  .charm svg {
+    display: block;
+    transition: transform .55s cubic-bezier(.22, 1.4, .36, 1);
+  }
+  .charm.pop svg {
+    transform: rotate(360deg) scale(1.65);
+  }
+  .c1 { top: 10%; left: 5%; color: var(--gold); animation: charmFloat1 7.5s ease-in-out infinite; }
+  .c2 { top: 15%; right: 6%; color: var(--cyan); animation: charmFloat2 8.8s ease-in-out infinite; }
+  .c3 { top: 46%; left: 3%; color: var(--pink); animation: charmFloat3 9.4s ease-in-out infinite; }
+  .c4 { top: 52%; right: 4%; color: var(--lavender); animation: charmFloat1 6.8s ease-in-out infinite reverse; }
+  .c5 { bottom: 16%; left: 7%; color: var(--cyan); animation: charmFloat2 10.2s ease-in-out infinite reverse; }
+  .c6 { bottom: 13%; right: 7%; color: var(--gold); animation: charmFloat3 8.1s ease-in-out infinite; }
+
+  /* Main content layout */
+  .page {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 58px 20px 38px;
+    pointer-events: none;
+  }
+  .page > * { pointer-events: auto; }
+
+  /* Hero section */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 580px;
+  }
+
+  /* Avatar centerpiece with multi-layer orbital rings */
+  .avatar-stage {
+    position: relative;
+    width: 232px;
+    height: 232px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    animation: heroDrop .55s cubic-bezier(.18, 1.28, .32, 1) both;
+  }
+
+  .avatar-aura {
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(200, 162, 255, .58),
+      rgba(92, 225, 246, .58),
+      rgba(255, 213, 90, .48),
+      rgba(255, 158, 210, .52),
+      rgba(200, 162, 255, .58)
+    );
+    filter: blur(24px);
+    opacity: .68;
+    animation: auraSpin 7s linear infinite, auraPulse 3.6s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  .orbit {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .orbit-1 {
+    inset: 2px;
+    border: 1.5px dashed rgba(92, 225, 246, .46);
+    animation: spinCW 18s linear infinite;
+  }
+  .orbit-1::before,
+  .orbit-1::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+  }
+  .orbit-1::before {
+    width: 9px; height: 9px;
+    top: -5px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan), 0 0 22px var(--cyan);
+  }
+  .orbit-1::after {
+    width: 6px; height: 6px;
+    bottom: -3px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--pink);
+    box-shadow: 0 0 10px var(--pink);
+  }
+
+  .orbit-2 {
+    inset: 14px;
+    border: 1.5px solid rgba(200, 162, 255, .36);
+    border-top-color: var(--gold);
+    border-right-color: var(--cyan);
+    animation: spinCCW 9.5s linear infinite;
+  }
+  .orbit-2::before {
+    content: "✦";
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold), 0 0 20px rgba(255, 213, 90, .8);
+  }
+
+  /* Tilted 3D planetary ring */
+  .orbit-3-wrap {
+    position: absolute;
+    inset: -6px;
+    transform: rotate(-22deg) scaleY(.36);
+    pointer-events: none;
+  }
+  .orbit-3 {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 213, 90, .28);
+    border-left-color: rgba(92, 225, 246, .85);
+    border-bottom-color: rgba(200, 162, 255, .75);
+    animation: spinCW 6.2s linear infinite;
+    box-shadow: 0 0 16px rgba(92, 225, 246, .22);
+  }
+  .orbit-3::before {
+    content: "";
+    position: absolute;
+    width: 10px; height: 10px;
+    right: -5px; top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 14px #fff, 0 0 24px var(--gold);
+  }
+
+  .avatar-tilt {
+    position: relative;
+    width: 164px;
+    height: 164px;
+    animation: avatarFloat 4.4s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .avatar-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(
+      from 0deg,
+      var(--lavender),
+      var(--cyan),
+      var(--gold),
+      var(--pink),
+      var(--lavender)
+    );
+    box-shadow:
+      0 14px 42px rgba(5, 8, 28, .72),
+      0 0 32px rgba(200, 162, 255, .36),
+      0 0 60px rgba(92, 225, 246, .18);
+    transition: transform .18s ease-out, box-shadow .25s ease;
+    will-change: transform;
+  }
+  .avatar-stage:hover .avatar-frame {
+    box-shadow:
+      0 18px 48px rgba(5, 8, 28, .8),
+      0 0 42px rgba(200, 162, 255, .62),
+      0 0 78px rgba(92, 225, 246, .34);
+  }
+
+  .avatar-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #10173a;
+    border: 2.5px solid rgba(10, 14, 36, .9);
+  }
+  .avatar-inner::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, .48) 50%, transparent 64%);
+    transform: translateX(-140%) rotate(12deg);
+    animation: avatarSheen 5.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s cubic-bezier(.22, 1.4, .36, 1);
+  }
+  .avatar-stage:hover .icon {
+    transform: scale(1.06);
+  }
+
+  .avatar-stage.boing .avatar-frame {
+    animation: avatarBoing .62s cubic-bezier(.22, 1.5, .36, 1);
+  }
+  .avatar-stage.turbo .orbit-1 { animation-duration: 3.2s; }
+  .avatar-stage.turbo .orbit-2 { animation-duration: 2.1s; }
+  .avatar-stage.turbo .orbit-3 { animation-duration: 1.5s; }
+  .avatar-stage.turbo .avatar-aura { opacity: 1; transform: scale(1.18); }
+
+  /* Floating micro-sparkles attached around avatar */
+  .spark {
+    position: absolute;
+    pointer-events: none;
+    color: var(--gold);
+    font-size: 13px;
+    line-height: 1;
+    text-shadow: 0 0 10px currentColor;
+  }
+  .sp1 { top: 14px; right: 16px; color: var(--gold); animation: twinklePop 2.4s ease-in-out infinite; }
+  .sp2 { bottom: 20px; left: 12px; color: var(--cyan); font-size: 11px; animation: twinklePop 2.9s .7s ease-in-out infinite; }
+  .sp3 { top: 44%; right: -6px; color: var(--pink); font-size: 10px; animation: twinklePop 2.1s 1.2s ease-in-out infinite; }
+  .sp4 { top: 24px; left: 18px; color: var(--lavender); font-size: 11px; animation: twinklePop 3.2s .3s ease-in-out infinite; }
+
+  /* Title: per-character wave + flowing holographic gradient + clickable bounce */
+  h1.name {
+    margin-top: 16px;
+    font-size: clamp(2.05rem, 6.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: .09em;
+    line-height: 1.22;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: .02em;
+    filter: drop-shadow(0 4px 18px rgba(157, 107, 255, .38));
+    user-select: none;
+  }
+  h1.name .ch {
+    display: inline-block;
+    cursor: pointer;
+    background: linear-gradient(
+      95deg,
+      #ffffff 0%,
+      #e6d4ff 22%,
+      var(--cyan) 46%,
+      var(--gold) 68%,
+      var(--pink) 86%,
+      #ffffff 100%
+    );
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+      chEnter .52s cubic-bezier(.2, 1.45, .34, 1) calc(var(--i) * 45ms) both,
+      chWave 3.2s ease-in-out calc(var(--i) * 180ms + .55s) infinite,
+      gradFlow 6.5s linear infinite;
+    will-change: transform;
+    touch-action: manipulation;
+  }
+  h1.name .ch.hop {
+    animation: chHop .58s cubic-bezier(.22, 1.55, .36, 1) both, gradFlow 6.5s linear infinite;
+  }
+
+  /* Role pill */
+  .role {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: .92rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: #d6f7ff;
+    background: linear-gradient(135deg, rgba(92, 225, 246, .16), rgba(200, 162, 255, .18));
+    border: 1px solid rgba(92, 225, 246, .42);
+    box-shadow: 0 0 22px rgba(92, 225, 246, .18), inset 0 1px 0 rgba(255, 255, 255, .18);
+    position: relative;
+    overflow: hidden;
+    animation: fadeRise .52s .12s cubic-bezier(.22, 1.25, .36, 1) both, gentleBob 5.4s .7s ease-in-out infinite;
+  }
+  .role::before,
+  .role::after {
+    content: "✦";
+    font-size: .78rem;
+    color: var(--gold);
+    display: inline-block;
+    text-shadow: 0 0 8px var(--gold);
+    animation: spinCW 5s linear infinite;
+  }
+  .role::after {
+    color: var(--cyan);
+    text-shadow: 0 0 8px var(--cyan);
+    animation-direction: reverse;
+  }
+
+  /* Bio glass card with animated orbiting luminous border */
+  .bio-wrap {
+    position: relative;
+    margin-top: 24px;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 22px;
+    padding: 1.5px;
+    overflow: hidden;
+    box-shadow: 0 16px 44px rgba(4, 7, 24, .5), 0 0 28px rgba(139, 92, 246, .12);
+    animation: fadeRise .55s .18s cubic-bezier(.22, 1.2, .36, 1) both, gentleBob 6.8s .8s ease-in-out infinite;
+  }
+  .bio-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(92, 225, 246, .85) 45deg,
+      rgba(200, 162, 255, .75) 95deg,
+      transparent 150deg,
+      transparent 210deg,
+      rgba(255, 213, 90, .72) 260deg,
+      rgba(255, 158, 210, .65) 305deg,
+      transparent 360deg
+    );
+    animation: spinCW 9s linear infinite;
+    will-change: transform;
+  }
+  .bio {
+    position: relative;
+    z-index: 1;
+    border-radius: 20.5px;
+    background: linear-gradient(155deg, rgba(16, 22, 54, .82), rgba(10, 15, 38, .86));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 20px 24px;
+    color: #dfe4ff;
+    font-size: .96rem;
+    line-height: 1.95;
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+
+  /* Schedule pill with live radar pulse + shimmer */
+  .schedule {
+    margin-top: 18px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 213, 90, .34);
+    background: linear-gradient(135deg, rgba(255, 213, 90, .12), rgba(20, 26, 62, .72));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: .93rem;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(4, 7, 24, .42), 0 0 22px rgba(255, 213, 90, .14);
+    animation: fadeRise .55s .24s cubic-bezier(.22, 1.25, .36, 1) both, gentleBob 5s .9s ease-in-out infinite;
+    transition: transform .22s cubic-bezier(.22, 1.5, .36, 1), border-color .2s ease;
+    touch-action: manipulation;
+  }
+  .schedule:hover {
+    transform: translateY(-3px) scale(1.03);
+    border-color: rgba(255, 213, 90, .75);
+  }
+  .schedule::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, .28) 50%, transparent 66%);
+    transform: translateX(-140%);
+    animation: cardSheen 4.4s 1s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+    position: relative;
+    flex: none;
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    animation: radarPing 1.9s cubic-bezier(0, 0, .2, 1) infinite;
+  }
+  .schedule b {
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(255, 213, 90, .45);
+  }
+
+  /* Links stack */
+  .links {
+    margin-top: 34px;
+    width: 100%;
+    max-width: 472px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    perspective: 900px;
+  }
+
+  .link-card {
+    --c: var(--cyan);
+    --px: 50%;
+    --py: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 20px;
+    border-radius: 18px;
+    background:
+      radial-gradient(240px circle at var(--px) var(--py), rgba(255, 255, 255, .14), transparent 68%),
+      linear-gradient(135deg, rgba(22, 30, 70, .74), rgba(12, 17, 42, .8));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(200, 162, 255, .22);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    overflow: hidden;
+    box-shadow:
+      0 12px 32px rgba(4, 7, 24, .5),
+      inset 0 1px 0 rgba(255, 255, 255, .12);
+    transform-style: preserve-3d;
+    transition: border-color .22s ease, box-shadow .25s ease, transform .18s ease-out;
+    will-change: transform;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    animation:
+      cardFlyIn .56s cubic-bezier(.18, 1.32, .32, 1) calc(.26s + var(--d) * 90ms) both,
+      cardFloat 5.2s ease-in-out calc(.9s + var(--d) * 700ms) infinite;
+  }
+
+  .link-card.yt { --c: #ff5555; --d: 0; }
+  .link-card.x  { --c: #5ce1f6; --d: 1; }
+  .link-card.ig { --c: #f472b6; --d: 2; }
+
+  /* Colored luminous edge ribbon on the left */
+  .link-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 14%; bottom: 14%;
+    width: 3.5px;
+    border-radius: 0 6px 6px 0;
+    background: var(--c);
+    box-shadow: 0 0 14px var(--c), 0 0 24px var(--c);
+    opacity: .78;
+    transition: top .25s ease, bottom .25s ease, opacity .25s ease;
+  }
+
+  /* Periodic diagonal light shimmer running across cards */
+  .link-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, .18) 50%, transparent 68%);
+    transform: translateX(-150%);
+    animation: cardSheen 5.6s calc(1.8s + var(--d) * 1.1s) ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .link-card:hover,
+  .link-card:focus-visible {
+    border-color: var(--c);
+    box-shadow:
+      0 18px 42px rgba(4, 7, 24, .65),
+      0 0 28px color-mix(in srgb, var(--c) 38%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, .24);
+    outline: none;
+  }
+  .link-card:hover::before,
+  .link-card:focus-visible::before {
+    top: 8%; bottom: 8%;
+    opacity: 1;
+  }
+  .link-card:active {
+    transform: scale(.975) !important;
+  }
+
+  .link-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28), 0 0 16px color-mix(in srgb, var(--c) 24%, transparent);
+    transition: transform .32s cubic-bezier(.22, 1.55, .36, 1), border-color .25s ease, box-shadow .25s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .link-icon svg {
+    display: block;
+    transition: transform .35s cubic-bezier(.22, 1.55, .36, 1);
+  }
+  .link-card:hover .link-icon {
+    transform: scale(1.12) rotate(-6deg);
+    border-color: var(--c);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .38), 0 0 24px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  .link-card:hover .link-icon svg {
+    transform: scale(1.08) rotate(6deg);
+  }
+
+  .link-body {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+    font-size: 1.04rem;
+    letter-spacing: .02em;
+  }
+  .links .sub {
+    display: block;
+    font-weight: 400;
+    font-size: .84rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+
+  .link-arrow {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+    position: relative;
+    z-index: 1;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .25s cubic-bezier(.22, 1.5, .36, 1);
+  }
+  .link-arrow svg {
+    animation: arrowNudge 2.6s calc(var(--d) * .45s) ease-in-out infinite;
+  }
+  .link-card:hover .link-arrow {
+    color: #fff;
+    background: color-mix(in srgb, var(--c) 26%, transparent);
+    border-color: var(--c);
+    transform: translateX(4px) scale(1.08);
+  }
+
+  /* Click ripple inside card */
+  .card-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .42) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: rippleOut .6s ease-out forwards;
+    pointer-events: none;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: auto;
+    padding-top: 52px;
+    width: 100%;
+    max-width: 472px;
+    color: var(--muted);
+    font-size: .84rem;
+    text-align: center;
+    line-height: 2.1;
+    animation: fadeRise .6s .48s ease both;
+  }
+  .footer-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    opacity: .65;
+  }
+  .footer-line::before,
+  .footer-line::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200, 162, 255, .45), transparent);
+  }
+  .footer-line span {
+    color: var(--gold);
+    font-size: .85rem;
+    display: inline-block;
+    animation: spinCW 9s linear infinite;
+    text-shadow: 0 0 10px var(--gold);
+  }
+  footer a {
+    color: #d6dcff;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(200, 162, 255, .45);
+    padding-bottom: 1px;
+    transition: color .2s ease, border-color .2s ease, text-shadow .2s ease;
+  }
+  footer a:hover {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    text-shadow: 0 0 12px rgba(92, 225, 246, .55);
+  }
+
+  /* Keyframes */
+  @keyframes gradFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+  }
+  @keyframes orbDrift1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(9%, 7%, 0) scale(1.12); }
+    100% { transform: translate3d(4%, -5%, 0) scale(.96); }
+  }
+  @keyframes orbDrift2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(-10%, 9%, 0) scale(1.15); }
+    100% { transform: translate3d(-4%, -6%, 0) scale(.94); }
+  }
+  @keyframes orbDrift3 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(10%, -10%, 0) scale(1.14); }
+    100% { transform: translate3d(-8%, -4%, 0) scale(.95); }
+  }
+  @keyframes orbDrift4 {
+    0%   { transform: translate3d(0, 0, 0) scale(.92); opacity: .7; }
+    50%  { transform: translate3d(-14%, -10%, 0) scale(1.18); opacity: 1; }
+    100% { transform: translate3d(6%, 8%, 0) scale(.98); opacity: .75; }
+  }
+  @keyframes charmFloat1 {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(10px, -22px, 0) rotate(18deg); }
+  }
+  @keyframes charmFloat2 {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%      { transform: translate3d(-12px, 18px, 0) rotate(-22deg); }
+  }
+  @keyframes charmFloat3 {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+    50%      { transform: translate3d(14px, 16px, 0) rotate(20deg); }
+  }
+  @keyframes spinCW { to { transform: rotate(360deg); } }
+  @keyframes spinCCW { to { transform: rotate(-360deg); } }
+  @keyframes auraSpin { to { transform: rotate(360deg); } }
+  @keyframes auraPulse {
+    0%   { opacity: .52; filter: blur(22px); }
+    100% { opacity: .88; filter: blur(28px); }
+  }
+  @keyframes avatarFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50%      { transform: translateY(-10px) rotate(1.2deg); }
+  }
+  @keyframes avatarBoing {
+    0%   { transform: scale(1) rotate(0deg); }
+    24%  { transform: scale(1.18, .86) rotate(-10deg); }
+    52%  { transform: scale(.92, 1.12) rotate(14deg); }
+    76%  { transform: scale(1.05, .96) rotate(-4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes avatarSheen {
+    0%, 72% { transform: translateX(-140%) rotate(12deg); }
+    100%    { transform: translateX(160%) rotate(12deg); }
+  }
+  @keyframes twinklePop {
+    0%, 100% { transform: scale(.55) rotate(0deg); opacity: .3; }
+    50%      { transform: scale(1.35) rotate(70deg); opacity: 1; }
+  }
+  @keyframes heroDrop {
+    from { opacity: 0; transform: translateY(-24px) scale(.76); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes chEnter {
+    from { opacity: 0; transform: translateY(28px) rotate(-14deg) scale(.65); }
+    to   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  }
+  @keyframes chWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-6px) rotate(2deg); }
+  }
+  @keyframes chHop {
+    0%   { transform: translateY(0) scale(1) rotate(0deg); }
+    35%  { transform: translateY(-18px) scale(1.24, .92) rotate(-12deg); }
+    68%  { transform: translateY(3px) scale(.94, 1.08) rotate(7deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes fadeRise {
+    from { opacity: 0; transform: translateY(22px) scale(.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+  @keyframes cardFlyIn {
+    from { opacity: 0; transform: translateY(34px) scale(.92); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+  @keyframes cardSheen {
+    0%, 68% { transform: translateX(-150%); }
+    100%    { transform: translateX(160%); }
+  }
+  @keyframes radarPing {
+    0%   { transform: scale(1); opacity: .9; }
+    100% { transform: scale(2.8); opacity: 0; }
+  }
+  @keyframes arrowNudge {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(3.5px); }
+  }
+  @keyframes rippleOut {
+    to { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 540px) {
+    .page { padding: 40px 16px 32px; }
+    .avatar-stage { width: 204px; height: 204px; }
+    .avatar-tilt { width: 146px; height: 146px; }
+    .bio { padding: 17px 16px; font-size: .9rem; line-height: 1.88; }
+    .schedule { font-size: .86rem; padding: 9px 16px; }
+    .links { margin-top: 28px; gap: 13px; }
+    .link-card { padding: 15px 16px; gap: 13px; }
+    .link-icon { width: 44px; height: 44px; }
+    .links .sub { font-size: .8rem; }
+    .charm { opacity: .55; transform: scale(.82); }
+    .c1 { top: 4%; left: 2%; }
+    .c2 { top: 6%; right: 2%; }
+    .c3 { top: 42%; left: -4px; }
+    .c4 { top: 48%; right: -4px; }
+    .c5 { bottom: 8%; left: 2%; }
+    .c6 { bottom: 6%; right: 2%; }
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+    .aurora { transform: none !important; }
+    .link-card::after, .avatar-inner::after, .schedule::after { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+
+  <!-- Playful interactive celestial charms -->
+  <div class="charms" aria-hidden="true">
+    <button class="charm c1" type="button" tabindex="-1">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4z"/></svg>
+    </button>
+    <button class="charm c2" type="button" tabindex="-1">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="currentColor" fill-opacity=".22"/></svg>
+    </button>
+    <button class="charm c3" type="button" tabindex="-1">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 12 12 22 3 12"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+    </button>
+    <button class="charm c4" type="button" tabindex="-1">
+      <svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="14" r="5" fill="currentColor" fill-opacity=".25"/><ellipse cx="14" cy="14" rx="12" ry="4.5" transform="rotate(-24 14 14)"/></svg>
+    </button>
+    <button class="charm c5" type="button" tabindex="-1">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 6v12M6 12h12"/></svg>
+    </button>
+    <button class="charm c6" type="button" tabindex="-1">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><circle cx="19" cy="18" r="1.8"/></svg>
+    </button>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="avatar-stage" id="avatarStage">
+        <div class="avatar-aura" aria-hidden="true"></div>
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+        <div class="orbit-3-wrap" aria-hidden="true"><div class="orbit-3"></div></div>
+        <span class="spark sp1" aria-hidden="true">✦</span>
+        <span class="spark sp2" aria-hidden="true">✧</span>
+        <span class="spark sp3" aria-hidden="true">✦</span>
+        <span class="spark sp4" aria-hidden="true">⋆</span>
+        <div class="avatar-tilt">
+          <div class="avatar-frame" id="avatarFrame">
+            <div class="avatar-inner">
+              <img class="icon" src="icon.jpg" alt="水無月春乃">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="name" id="heroName" aria-label="水無月春乃">水無月春乃</h1>
+      <p class="role">生成AIエンジニアVTuber</p>
+
+      <div class="bio-wrap">
+        <p class="bio">
+          現役の生成AIエンジニアVTuber。<br>
+          最新モデル・論文・実装トレンドを、現場目線で噛み砕いて解説します。<br>
+          ニュース解説と、ツール入門「やってみた」の二本立てでお届け中。
+        </p>
+      </div>
+
+      <p class="schedule" id="schedulePill"><span class="live-dot" aria-hidden="true"></span><span>📺 <b>毎週土曜</b> 解説動画 ／ Shorts 更新中</span></p>
+    </header>
+
+    <nav class="links" aria-label="公式リンク">
+      <a class="link-card yt" href="https://www.youtube.com/@minazuki_haruno" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#ff4e45"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+        </span>
+        <span class="link-body">YouTube<span class="sub">@minazuki_haruno ― 解説動画とShorts</span></span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="link-card x" href="https://x.com/minazuki_haruno" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="#f5f7ff"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
+        </span>
+        <span class="link-body">X<span class="sub">@minazuki_haruno ― 更新通知とAIキャッチアップメモ</span></span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="link-card ig" href="https://www.instagram.com/minazuki_haruno/" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="url(#igGrad)" stroke-width="2"><defs><linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd55a"/><stop offset=".5" stop-color="#ff6eb4"/><stop offset="1" stop-color="#c8a2ff"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#ffd55a" stroke="none"/></svg>
+        </span>
+        <span class="link-body">Instagram<span class="sub">@minazuki_haruno ― Shortsをリールでも</span></span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <footer>
+      <div class="footer-line" aria-hidden="true"><span>✦</span></div>
+      お問い合わせ：<a href="mailto:minazukiharuno@proton.me">minazukiharuno@proton.me</a><br>
+      <a href="privacy.html">プライバシーポリシー</a> ／ © 水無月春乃
+    </footer>
+  </div>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const palette = ['#c8a2ff', '#5ce1f6', '#ffd55a', '#ff9ed2', '#ffffff', '#9d7bff'];
+  const pick = a => a[(Math.random() * a.length) | 0];
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  /* 1. Split hero name into individually animated interactive letters */
+  const nameEl = document.getElementById('heroName');
+  const chars = [...nameEl.textContent];
+  nameEl.textContent = '';
+  const chNodes = chars.map((c, i) => {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.textContent = c;
+    s.style.setProperty('--i', i);
+    s.setAttribute('aria-hidden', 'true');
+    const triggerHop = () => {
+      s.classList.remove('hop');
+      void s.offsetWidth;
+      s.classList.add('hop');
+      const r = s.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 12, palette);
+    };
+    s.addEventListener('pointerenter', () => { if (!reduced) triggerHop(); });
+    s.addEventListener('click', e => { e.stopPropagation(); triggerHop(); });
+    nameEl.appendChild(s);
+    return s;
+  });
+
+  if (!reduced) {
+    setInterval(() => {
+      if (document.hidden) return;
+      const n = pick(chNodes);
+      n.classList.remove('hop');
+      void n.offsetWidth;
+      n.classList.add('hop');
+    }, 3400);
+  }
+
+  /* 2. Full-screen high-FPS cosmos canvas */
+  const canvas = document.getElementById('cosmos');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  let W = 0, H = 0, dpr = 1;
+
+  const isSmall = () => innerWidth < 640;
+  const cores = navigator.hardwareConcurrency || 4;
+  const perfScale = Math.min(1, Math.max(.45, (isSmall() ? .58 : 1) * (cores <= 4 ? .78 : 1)));
+
+  const stars = [];
+  const geos = [];
+  const meteors = [];
+  const sparks = [];
+  const ripples = [];
+
+  const pointer = {
+    x: -999, y: -999,
+    tx: -999, ty: -999,
+    active: false,
+    down: false,
+    downAt: 0,
+    lastTrail: 0
+  };
+  let scrollY = 0, smoothScroll = 0;
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth;
+    H = innerHeight;
+    canvas.width = (W * dpr) | 0;
+    canvas.height = (H * dpr) | 0;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initField();
+  }
+
+  function initField() {
+    const starCount = Math.round(135 * perfScale);
+    stars.length = 0;
+    for (let i = 0; i < starCount; i++) {
+      const layer = i % 3; // 0: far, 1: mid, 2: near
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: rand(-.14, .14) * (layer + .6),
+        vy: rand(-.22, -.03) * (layer + .6),
+        r: layer === 2 ? rand(1.6, 2.9) : layer === 1 ? rand(1.0, 1.9) : rand(.55, 1.2),
+        layer,
+        color: layer === 0 ? '#eef2ff' : pick(palette),
+        phase: Math.random() * Math.PI * 2,
+        tw: rand(.018, .055),
+        star4: layer === 2 && Math.random() < .42
+      });
+    }
+
+    const geoCount = Math.round(18 * perfScale);
+    geos.length = 0;
+    for (let i = 0; i < geoCount; i++) {
+      geos.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: rand(-.28, .28),
+        vy: rand(-.35, -.08),
+        size: rand(5, 11),
+        rot: Math.random() * Math.PI * 2,
+        vr: rand(-.022, .022),
+        kind: i % 4, // 0: diamond, 1: ring, 2: triangle, 3: cross-star
+        color: pick(palette),
+        alpha: rand(.2, .48)
+      });
+    }
+  }
+
+  function spawnMeteor(x, y) {
+    const fromRight = Math.random() < .68;
+    const sx = x ?? (fromRight ? rand(W * .25, W * 1.1) : rand(-W * .1, W * .75));
+    const sy = y ?? rand(-30, H * .42);
+    const angle = fromRight ? rand(2.35, 2.68) : rand(.48, .82);
+    const spd = rand(11, 18);
+    meteors.push({
+      x: sx, y: sy,
+      vx: Math.cos(angle) * spd,
+      vy: Math.sin(angle) * spd,
+      len: rand(95, 175),
+      life: 1,
+      decay: rand(.013, .022),
+      color: pick(['#5ce1f6', '#ffd55a', '#c8a2ff', '#ff9ed2', '#ffffff'])
+    });
+  }
+
+  function meteorShower(count = 7) {
+    if (reduced) return;
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => spawnMeteor(), i * 115);
+    }
+  }
+
+  function burst(x, y, count = 24, colors = palette, power = 1) {
+    if (reduced) return;
+    const n = Math.max(6, Math.round(count * (isSmall() ? .72 : 1)));
+    ripples.push({ x, y, r: 6, maxR: 86 * power, alpha: .75, color: pick(colors) });
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + rand(-.28, .28);
+      const sp = rand(1.8, 6.8) * power;
+      sparks.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - rand(0, 1.4),
+        size: rand(2.4, 6.4) * Math.min(1.25, power),
+        rot: Math.random() * Math.PI * 2,
+        vr: rand(-.18, .18),
+        life: 1,
+        decay: rand(.014, .028),
+        gravity: rand(.035, .085),
+        kind: (Math.random() * 4) | 0,
+        color: pick(colors)
+      });
+    }
+    if (sparks.length > 320) sparks.splice(0, sparks.length - 320);
+  }
+
+  function emitTrail(x, y) {
+    if (reduced) return;
+    sparks.push({
+      x: x + rand(-4, 4),
+      y: y + rand(-4, 4),
+      vx: rand(-.85, .85),
+      vy: rand(-1.1, .4),
+      size: rand(2.2, 4.8),
+      rot: Math.random() * Math.PI * 2,
+      vr: rand(-.12, .12),
+      life: 1,
+      decay: rand(.026, .048),
+      gravity: .012,
+      kind: Math.random() < .6 ? 0 : 1,
+      color: pick(palette)
+    });
+    if (sparks.length > 320) sparks.shift();
+  }
+
+  function drawStar4(x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    const ir = r * .34;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      const rad = i % 2 === 0 ? r : ir;
+      if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAuroraWaves(t) {
+    const bands = [
+      { y: H * .22, amp: 44, freq: .0026, speed: .00075, col: '92,225,246', a: .028, w: 170 },
+      { y: H * .44, amp: 52, freq: .0021, speed: -.00058, col: '200,162,255', a: .03, w: 200 },
+      { y: H * .68, amp: 38, freq: .0029, speed: .00062, col: '255,158,210', a: .02, w: 150 }
+    ];
+    const syOff = smoothScroll * .12;
+    const step = Math.max(32, W / 20);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let b = 0; b < bands.length; b++) {
+      const band = bands[b];
+      const baseY = band.y - syOff;
+      ctx.beginPath();
+      for (let x = -step; x <= W + step; x += step) {
+        const y = baseY
+          + Math.sin(x * band.freq + t * band.speed + b * 1.7) * band.amp
+          + Math.cos(x * band.freq * 1.5 - t * band.speed * 1.2) * (band.amp * .4);
+        if (x === -step) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let pass = 0; pass < 4; pass++) {
+        const k = 1 - pass * .23;
+        ctx.strokeStyle = `rgba(${band.col},${(band.a * (1 + pass * .28)).toFixed(3)})`;
+        ctx.lineWidth = band.w * k;
+        ctx.stroke();
+      }
+    }
+  }
+
+  let nextMeteor = performance.now() + 1400;
+  let rafId = 0;
+
+  function render(now) {
+    ctx.clearRect(0, 0, W, H);
+    smoothScroll += (scrollY - smoothScroll) * .08;
+
+    if (pointer.active) {
+      pointer.x += (pointer.tx - pointer.x) * .22;
+      pointer.y += (pointer.ty - pointer.y) * .22;
+    }
+
+    // Aurora ribbons
+    drawAuroraWaves(now);
+
+    // Charging effect while holding pointer down
+    const holdMs = pointer.down ? now - pointer.downAt : 0;
+    if (pointer.down && holdMs > 180) {
+      const charge = Math.min(1, (holdMs - 180) / 900);
+      const rad = 18 + charge * 46;
+      const g = ctx.createRadialGradient(pointer.x, pointer.y, 2, pointer.x, pointer.y, rad);
+      g.addColorStop(0, `rgba(255,255,255,${.45 + charge * .4})`);
+      g.addColorStop(.45, `rgba(92,225,246,${.32 + charge * .25})`);
+      g.addColorStop(1, 'rgba(200,162,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, rad, 0, Math.PI * 2);
+      ctx.fill();
+      if (Math.random() < .6) {
+        const a = Math.random() * Math.PI * 2;
+        const d = rand(45, 95);
+        sparks.push({
+          x: pointer.x + Math.cos(a) * d,
+          y: pointer.y + Math.sin(a) * d,
+          vx: -Math.cos(a) * 3.4,
+          vy: -Math.sin(a) * 3.4,
+          size: rand(2, 4),
+          rot: a, vr: .15,
+          life: .85, decay: .045, gravity: 0,
+          kind: 0, color: pick(palette)
+        });
+      }
+    }
+
+    // Stars + parallax + pointer swirl & constellation threads
+    const nearStars = [];
+    const pxNorm = pointer.active ? (pointer.x / W - .5) : 0;
+    const pyNorm = pointer.active ? (pointer.y / H - .5) : 0;
+
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      if (!reduced) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.phase += s.tw;
+
+        // Swirl/attract stars near cursor
+        if (pointer.active) {
+          const dx = pointer.x - s.x;
+          const dy = pointer.y - s.y;
+          const d2 = dx * dx + dy * dy;
+          const radius = pointer.down ? 220 : 145;
+          if (d2 < radius * radius && d2 > 16) {
+            const d = Math.sqrt(d2);
+            const f = (1 - d / radius) * (pointer.down ? .95 : .28);
+            // tangential swirl + gentle pull
+            s.x += (dx / d) * f * (pointer.down ? 2.4 : .5) - (dy / d) * f * 1.15;
+            s.y += (dy / d) * f * (pointer.down ? 2.4 : .5) + (dx / d) * f * 1.15;
+          }
+        }
+
+        if (s.x < -16) s.x = W + 16;
+        if (s.x > W + 16) s.x = -16;
+        if (s.y < -16) s.y = H + 16;
+        if (s.y > H + 16) s.y = -16;
+      }
+
+      const depth = s.layer + 1;
+      const sx = s.x - pxNorm * depth * 12;
+      const sy = ((s.y - smoothScroll * depth * .08) % (H + 32) + (H + 32)) % (H + 32) - 16;
+      const alpha = .32 + .68 * (.5 + .5 * Math.sin(s.phase));
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = s.color;
+      if (s.star4) {
+        drawStar4(sx, sy, s.r * (1.8 + .4 * Math.sin(s.phase)), s.phase * .35);
+      } else {
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (pointer.active && s.layer > 0) {
+        const dx = pointer.x - sx;
+        const dy = pointer.y - sy;
+        if (dx * dx + dy * dy < 22500) nearStars.push({ x: sx, y: sy, d: Math.hypot(dx, dy) });
+      }
+    }
+
+    // Constellation lines around pointer
+    if (nearStars.length > 1) {
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nearStars.length; i++) {
+        const a = nearStars[i];
+        ctx.strokeStyle = `rgba(92,225,246,${(1 - a.d / 150) * .36})`;
+        ctx.beginPath();
+        ctx.moveTo(pointer.x, pointer.y);
+        ctx.lineTo(a.x, a.y);
+        ctx.stroke();
+        for (let j = i + 1; j < nearStars.length; j++) {
+          const b = nearStars[j];
+          const dd = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dd < 105) {
+            ctx.strokeStyle = `rgba(200,162,255,${(1 - dd / 105) * .34})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // Floating geometric confetti
+    for (let i = 0; i < geos.length; i++) {
+      const g = geos[i];
+      if (!reduced) {
+        g.x += g.vx;
+        g.y += g.vy;
+        g.rot += g.vr;
+        if (pointer.active) {
+          const dx = g.x - pointer.x;
+          const dy = g.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 120 && d > 1) {
+            const push = (1 - d / 120) * 1.9;
+            g.x += (dx / d) * push;
+            g.y += (dy / d) * push;
+            g.rot += .08;
+          }
+        }
+        if (g.x < -20) g.x = W + 20;
+        if (g.x > W + 20) g.x = -20;
+        if (g.y < -20) g.y = H + 20;
+        if (g.y > H + 20) g.y = -20;
+      }
+      ctx.save();
+      ctx.globalAlpha = g.alpha;
+      ctx.translate(g.x, g.y);
+      ctx.rotate(g.rot);
+      ctx.strokeStyle = g.color;
+      ctx.fillStyle = g.color;
+      ctx.lineWidth = 1.3;
+      const sz = g.size;
+      if (g.kind === 0) {
+        ctx.beginPath();
+        ctx.moveTo(0, -sz); ctx.lineTo(sz * .72, 0); ctx.lineTo(0, sz); ctx.lineTo(-sz * .72, 0);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (g.kind === 1) {
+        ctx.beginPath();
+        ctx.arc(0, 0, sz * .65, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (g.kind === 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, -sz * .85);
+        ctx.lineTo(sz * .78, sz * .65);
+        ctx.lineTo(-sz * .78, sz * .65);
+        ctx.closePath();
+        ctx.stroke();
+      } else {
+        drawStar4(0, 0, sz * .75, 0);
+      }
+      ctx.restore();
+    }
+
+    // Automatic shooting stars
+    if (!reduced && now > nextMeteor) {
+      spawnMeteor();
+      nextMeteor = now + rand(2100, 4600);
+    }
+
+    // Draw shooting stars
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life -= m.decay;
+      if (m.life <= 0 || m.x < -240 || m.x > W + 240 || m.y > H + 240) {
+        meteors.splice(i, 1);
+        continue;
+      }
+      const mag = Math.hypot(m.vx, m.vy) || 1;
+      const tx = m.x - (m.vx / mag) * m.len;
+      const ty = m.y - (m.vy / mag) * m.len;
+      const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(.25, m.color);
+      grad.addColorStop(1, 'rgba(92,225,246,0)');
+      ctx.globalAlpha = m.life;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      drawStar4(m.x, m.y, 5.2 * m.life, now * .01);
+    }
+
+    // Shockwave ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.r += (r.maxR - r.r) * .13 + 1.2;
+      r.alpha *= .91;
+      if (r.alpha < .02) { ripples.splice(i, 1); continue; }
+      ctx.globalAlpha = r.alpha;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Burst & trail sparks
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= .97;
+      p.vy = p.vy * .97 + p.gravity;
+      p.rot += p.vr;
+      p.life -= p.decay;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.strokeStyle = p.color;
+      if (p.kind === 0) {
+        drawStar4(p.x, p.y, p.size * p.life, p.rot);
+      } else if (p.kind === 1) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * .48 * p.life, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.kind === 2) {
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * .72 * p.life, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const s = p.size * .65 * p.life;
+        ctx.fillRect(-s, -s, s * 2, s * 2);
+        ctx.restore();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    if (!reduced) rafId = requestAnimationFrame(render);
+  }
+
+  resize();
+  addEventListener('resize', resize, { passive: true });
+
+  if (reduced) {
+    render(performance.now());
+  } else {
+    rafId = requestAnimationFrame(render);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(rafId);
+      else rafId = requestAnimationFrame(render);
+    });
+  }
+
+  /* 3. Pointer, touch, hold-charge & double-click meteor shower */
+  addEventListener('pointermove', e => {
+    pointer.tx = e.clientX;
+    pointer.ty = e.clientY;
+    if (!pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; }
+    pointer.active = true;
+    root.style.setProperty('--mx', ((e.clientX / W) * 2 - 1).toFixed(3));
+    root.style.setProperty('--my', ((e.clientY / H) * 2 - 1).toFixed(3));
+    const now = performance.now();
+    if (now - pointer.lastTrail > 22) {
+      emitTrail(e.clientX, e.clientY);
+      pointer.lastTrail = now;
+    }
+  }, { passive: true });
+
+  addEventListener('pointerleave', () => { pointer.active = false; pointer.down = false; }, { passive: true });
+
+  addEventListener('pointerdown', e => {
+    pointer.x = pointer.tx = e.clientX;
+    pointer.y = pointer.ty = e.clientY;
+    pointer.active = true;
+    pointer.down = true;
+    pointer.downAt = performance.now();
+    // Instant sparkle pop anywhere tapped (non-blocking)
+    if (!e.target.closest('a, button, #avatarStage, #heroName')) {
+      burst(e.clientX, e.clientY, 20, palette, .95);
+    }
+  }, { passive: true });
+
+  addEventListener('pointerup', e => {
+    if (!pointer.down) return;
+    const held = performance.now() - pointer.downAt;
+    pointer.down = false;
+    if (held > 360) {
+      burst(e.clientX, e.clientY, 44, palette, 1.55);
+      meteorShower(4);
+    }
+  }, { passive: true });
+
+  addEventListener('dblclick', e => {
+    burst(e.clientX, e.clientY, 36, palette, 1.35);
+    meteorShower(6);
+  });
+
+  /* 4. Scroll-linked progress bar & parallax */
+  const scrollBar = document.getElementById('scrollBar');
+  function onScroll() {
+    scrollY = window.scrollY || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    scrollBar.style.transform = `scaleX(${Math.min(1, scrollY / max)})`;
+    root.style.setProperty('--sy', scrollY.toFixed(1));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 5. Interactive avatar: 3D tilt + bouncy tap combo -> turbo & meteor shower! */
+  const avatarStage = document.getElementById('avatarStage');
+  const avatarFrame = document.getElementById('avatarFrame');
+  let combo = 0, comboTimer = 0, turboTimer = 0;
+
+  avatarStage.addEventListener('pointermove', e => {
+    if (reduced || e.pointerType === 'touch') return;
+    const r = avatarStage.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - .5;
+    const ny = (e.clientY - r.top) / r.height - .5;
+    avatarFrame.style.transform = `perspective(520px) rotateY(${(nx * 22).toFixed(1)}deg) rotateX(${(-ny * 22).toFixed(1)}deg) scale(1.04)`;
+  });
+  avatarStage.addEventListener('pointerleave', () => {
+    avatarFrame.style.transform = '';
+  });
+
+  avatarStage.addEventListener('click', e => {
+    e.stopPropagation();
+    avatarStage.classList.remove('boing');
+    void avatarStage.offsetWidth;
+    avatarStage.classList.add('boing');
+    combo++;
+    clearTimeout(comboTimer);
+    comboTimer = setTimeout(() => { combo = 0; }, 1600);
+
+    const r = avatarStage.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    burst(cx, cy, Math.min(48, 22 + combo * 6), palette, Math.min(1.65, 1 + combo * .14));
+
+    if (combo >= 3) {
+      avatarStage.classList.add('turbo');
+      clearTimeout(turboTimer);
+      turboTimer = setTimeout(() => avatarStage.classList.remove('turbo'), 2800);
+      spawnMeteor();
+    }
+    if (combo >= 5) {
+      meteorShower(8);
+      combo = 0;
+    }
+  });
+
+  /* 6. Schedule pill playful bounce */
+  const schedulePill = document.getElementById('schedulePill');
+  schedulePill.addEventListener('click', e => {
+    e.stopPropagation();
+    const r = schedulePill.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 18, ['#ffd55a', '#5ce1f6', '#ffffff'], 1.05);
+    spawnMeteor();
+  });
+
+  /* 7. Clickable margin celestial charms */
+  document.querySelectorAll('.charm').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.classList.remove('pop');
+      void btn.offsetWidth;
+      btn.classList.add('pop');
+      setTimeout(() => btn.classList.remove('pop'), 620);
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 22, palette, 1.15);
+      spawnMeteor();
+    });
+  });
+
+  /* 8. Link cards: 3D tilt, spotlight cursor tracking, ripple & brand sparkle burst */
+  const cardColors = {
+    yt: ['#ff5555', '#ffd55a', '#ffffff'],
+    x:  ['#5ce1f6', '#c8a2ff', '#ffffff'],
+    ig: ['#ff6eb4', '#ffd55a', '#c8a2ff']
+  };
+  document.querySelectorAll('.link-card').forEach(card => {
+    const key = card.classList.contains('yt') ? 'yt' : card.classList.contains('x') ? 'x' : 'ig';
+    card.addEventListener('pointermove', e => {
+      if (reduced || e.pointerType === 'touch') return;
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.setProperty('--px', x + 'px');
+      card.style.setProperty('--py', y + 'px');
+      const rx = -((y / r.height) - .5) * 10;
+      const ry = ((x / r.width) - .5) * 12;
+      card.style.transform = `translateY(-4px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.018)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+    card.addEventListener('click', e => {
+      const r = card.getBoundingClientRect();
+      const rip = document.createElement('span');
+      rip.className = 'card-ripple';
+      const size = Math.max(r.width, r.height);
+      rip.style.width = rip.style.height = size + 'px';
+      rip.style.left = (e.clientX - r.left) + 'px';
+      rip.style.top = (e.clientY - r.top) + 'px';
+      card.appendChild(rip);
+      setTimeout(() => rip.remove(), 620);
+      burst(e.clientX || (r.left + r.width / 2), e.clientY || (r.top + r.height / 2), 20, cardColors[key], 1.05);
+    });
+  });
+
+  /* Welcome sparkle & initial shooting star */
+  if (!reduced) {
+    setTimeout(() => spawnMeteor(), 550);
+    setTimeout(() => spawnMeteor(), 1250);
+  }
+})();
+</script>
+</body>
+</html>

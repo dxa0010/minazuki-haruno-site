@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜水無月春乃</title>
+<meta name="description" content="水無月春乃公式ページおよび動画アップロード用アプリケーション「make-vtuber uploader」のプライバシーポリシー。">
+<link rel="icon" href="icon.jpg">
+<style>
+  :root {
+    --bg0: #060918;
+    --bg1: #0c122d;
+    --text: #f5f7ff;
+    --body: #dfe4ff;
+    --muted: #b4bce3;
+    --lavender: #c8a2ff;
+    --cyan: #5ce1f6;
+    --gold: #ffd55a;
+    --border: rgba(200, 162, 255, .2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg0);
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "palt" 1;
+    background:
+      radial-gradient(1100px 680px at 50% -12%, #1c2254 0%, transparent 66%),
+      radial-gradient(760px 580px at 90% 15%, rgba(92, 225, 246, .13) 0%, transparent 62%),
+      radial-gradient(740px 580px at 10% 78%, rgba(168, 85, 247, .15) 0%, transparent 64%),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 60%, #090d22 100%);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 52px 20px 64px;
+    line-height: 1.95;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Soft unified aurora backdrop (gentle motion) */
+  .aurora {
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .orb-1 {
+    width: 60vmax; height: 60vmax;
+    top: -18%; left: -10%;
+    background: radial-gradient(circle, rgba(168, 85, 247, .22) 0%, rgba(139, 92, 246, .06) 44%, transparent 70%);
+    animation: driftA 24s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 56vmax; height: 56vmax;
+    top: 4%; right: -16%;
+    background: radial-gradient(circle, rgba(92, 225, 246, .18) 0%, rgba(56, 189, 248, .05) 45%, transparent 70%);
+    animation: driftB 28s ease-in-out infinite alternate;
+  }
+
+  #stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 40px 38px 44px;
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(16, 22, 54, .78), rgba(10, 14, 36, .84));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 20px 56px rgba(4, 7, 24, .56),
+      inset 0 1px 0 rgba(255, 255, 255, .1);
+    overflow: hidden;
+    animation: fadeIn .35s ease both;
+  }
+  main::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--lavender), var(--gold), transparent);
+    opacity: .85;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 4.2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+    background: linear-gradient(95deg, #ffffff 0%, #e6d4ff 45%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .updated {
+    color: var(--muted);
+    font-size: .88rem;
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(200, 162, 255, .16);
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    margin: 34px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(92, 225, 246, .22);
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2::before {
+    content: "✦";
+    font-size: .78rem;
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(255, 213, 90, .55);
+  }
+
+  p, li { color: var(--body); font-size: .95rem; }
+  p + p { margin-top: 10px; }
+  ul {
+    padding-left: 1.45em;
+    margin: 10px 0 12px;
+  }
+  li + li { margin-top: 4px; }
+  li::marker { color: var(--lavender); }
+
+  a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(255, 213, 90, .48);
+    padding-bottom: 1px;
+    transition: color .2s ease, border-color .2s ease, text-shadow .2s ease;
+  }
+  a:hover {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+    text-shadow: 0 0 10px rgba(92, 225, 246, .45);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, .05);
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    touch-action: manipulation;
+  }
+  .back:hover {
+    color: #fff;
+    border-color: var(--cyan);
+    background: rgba(92, 225, 246, .14);
+    box-shadow: 0 6px 22px rgba(92, 225, 246, .2);
+    transform: translateX(-3px);
+    text-shadow: none;
+  }
+
+  @keyframes driftA {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(6%, 5%, 0) scale(1.08); }
+  }
+  @keyframes driftB {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-6%, 6%, 0) scale(1.08); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 580px) {
+    body { padding: 28px 14px 44px; }
+    main { padding: 28px 20px 32px; border-radius: 18px; }
+    p, li { font-size: .91rem; line-height: 1.88; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+<main>
+  <h1>プライバシーポリシー</h1>
+  <p class="updated">最終更新日：2026年12月11日</p>
+
+  <p>本ポリシーは、水無月春乃公式ページ（以下「本サイト」）および、YouTubeチャンネル「水無月春乃」の運営者が動画投稿のために使用するアプリケーション「make-vtuber uploader」（以下「本アプリ」）における情報の取り扱いについて定めるものです。</p>
+
+  <h2>1. 本サイトについて</h2>
+  <p>本サイトは静的な紹介ページであり、訪問者の個人情報を収集しません。Cookieによるトラッキング、アクセス解析ツール、広告配信はいずれも使用していません。</p>
+
+  <h2>2. 本アプリについて</h2>
+  <p>本アプリは、チャンネル運営者本人が、自身のYouTubeチャンネル「水無月春乃」へ動画をアップロードし、タイトル・説明文・サムネイル・公開日時を設定するためにのみ使用する、運営者専用のツールです。一般の利用者向けに提供されるものではありません。</p>
+
+  <h2>3. 本アプリがアクセスする情報</h2>
+  <p>本アプリはYouTube Data API v3を利用し、運営者の認可のもとで以下の情報にアクセスします。</p>
+  <ul>
+    <li>運営者自身のYouTubeチャンネル情報（アップロード先チャンネルの確認のため）</li>
+    <li>運営者がアップロードする動画ファイルおよびそのメタデータ</li>
+  </ul>
+  <p>これらの情報は、動画のアップロードと公開設定という目的にのみ使用されます。第三者への提供、販売、広告目的での利用は一切行いません。</p>
+
+  <h2>4. 情報の保管</h2>
+  <p>本アプリの認証情報は運営者の管理する環境にのみ保管され、外部サーバーへ送信されることはありません（GoogleのAPIへの通信を除きます）。</p>
+
+  <h2>5. Googleのプライバシーポリシー</h2>
+  <p>YouTube Data APIの利用にあたっては、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Googleプライバシーポリシー</a>および<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube利用規約</a>が適用されます。</p>
+
+  <h2>6. お問い合わせ</h2>
+  <p>本ポリシーに関するお問い合わせは、<a href="mailto:minazukiharuno@proton.me">minazukiharuno@proton.me</a> までお願いいたします。</p>
+
+  <a class="back" href="index.html">← トップページへ戻る</a>
+</main>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const colors = ['#eef2ff', '#c8a2ff', '#5ce1f6', '#ffd55a'];
+  let W = 0, H = 0, list = [], raf = 0;
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = (W * dpr) | 0;
+    canvas.height = (H * dpr) | 0;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = W < 640 ? 34 : 56;
+    list = Array.from({ length: n }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: .6 + Math.random() * 1.3,
+      p: Math.random() * Math.PI * 2,
+      s: .008 + Math.random() * .018,
+      c: colors[(Math.random() * colors.length) | 0]
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < list.length; i++) {
+      const st = list[i];
+      if (!reduced) st.p += st.s;
+      ctx.globalAlpha = .2 + .55 * (.5 + .5 * Math.sin(st.p));
+      ctx.fillStyle = st.c;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduced) raf = requestAnimationFrame(draw);
+  }
+
+  resize();
+  addEventListener('resize', resize, { passive: true });
+  if (reduced) draw();
+  else {
+    raf = requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(draw);
+    });
+  }
+})();
+</script>
+</body>
+</html>
